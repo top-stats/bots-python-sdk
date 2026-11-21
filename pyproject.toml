@@ -9,7 +9,7 @@ readme = "README.md"
 license = "MIT"
 authors = [{ name = "null8626" }]
 keywords = ["discord", "discord-bot", "topgg"]
-dependencies = ["aiohttp>=3.14.3", "yarl>=1.25.1"]
+dependencies = ["aiohttp>=3.14.5", "yarl>=1.25.1"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
@@ -35,7 +35,8 @@ Repository = "https://github.com/top-stats/python-sdk"
 "Support server" = "https://discord.gg/jjEauJXuZc"
 
 [tool.pytest.ini_options]
-minversion = "8.0"
+asyncio_default_fixture_loop_scope = "function"
+minversion = "9.2"
 testpaths = ["tests"]
 
 [tool.coverage.report]
