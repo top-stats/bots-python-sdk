@@ -6,6 +6,7 @@ import asyncio
 from collections import deque
 from collections.abc import Iterable
 from time import time
+from typing import Self
 
 
 class Ratelimiter:
@@ -28,7 +29,7 @@ class Ratelimiter:
     self.__max_calls = max_calls
     self.__lock = asyncio.Lock()
 
-  async def __aenter__(self) -> 'Ratelimiter':
+  async def __aenter__(self) -> Self:
     """Delays the request to this endpoint if it could lead to a ratelimit."""
 
     async with self.__lock:
@@ -71,7 +72,7 @@ class Ratelimiters:
   def __init__(self, ratelimiters: Iterable[Ratelimiter]):
     self.__ratelimiters = ratelimiters
 
-  async def __aenter__(self) -> 'Ratelimiters':
+  async def __aenter__(self) -> Self:
     """Delays the request to this endpoint if it could lead to a ratelimit."""
 
     for ratelimiter in self.__ratelimiters:

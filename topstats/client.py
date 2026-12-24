@@ -7,7 +7,7 @@ from asyncio import sleep
 from collections.abc import Iterable
 from re import sub
 from time import time
-from typing import Any
+from typing import Any, Self
 
 from aiohttp import ClientResponseError, ClientSession, ClientTimeout
 from yarl import Query
@@ -541,7 +541,7 @@ class Client:
     if self.__own_session and not self.__session.closed:
       await self.__session.close()
 
-  async def __aenter__(self) -> 'Client':
+  async def __aenter__(self) -> Self:
     return self
 
   async def __aexit__(self, *_, **__) -> None:
