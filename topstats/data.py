@@ -79,7 +79,7 @@ class Timestamped(DataPoint):
   """When this data point was retrieved."""
 
   def __init__(self, json: dict, key: str):
-    self.timestamp = datetime.fromisoformat(json['time'].replace('Z', '+00:00'))
+    self.timestamp = datetime.fromisoformat(json['time'])
 
     super().__init__(json[key])
 

@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2020 Arthurdw
 # SPDX-FileCopyrightText: 2024-2027 null8626
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from .data import Ranked
 
@@ -45,7 +45,7 @@ class TimestampedBotStats(BotStats):
   """When this stats was retrieved."""
 
   def __init__(self, json: dict):
-    self.timestamp = datetime.fromisoformat(json['time'].replace('Z', '+00:00'))
+    self.timestamp = datetime.fromisoformat(json['time'])
 
     super().__init__(json)
 
@@ -108,9 +108,7 @@ class PartialBot(BotStats):
   def created_at(self) -> datetime:
     """When this bot was created."""
 
-    return datetime.fromtimestamp(
-      ((self.id >> 22) + 1420070400000) // 1000, tz=timezone.utc
-    )
+    return datetime.fromtimestamp(((self.id >> 22) + 1420070400000) // 1000, tz=UTC)
 
 
 class Bot(PartialBot):
@@ -179,12 +177,8 @@ class Bot(PartialBot):
     self.short_description = json['short_desc']
     self.prefix = json['prefix']
     self.website = json['website']
-    self.submitted_at = datetime.fromisoformat(
-      json['approved_at'].replace('Z', '+00:00')
-    )
-    self.timestamp = datetime.fromtimestamp(
-      int(json['unix_timestamp']) // 1000, tz=timezone.utc
-    )
+    self.submitted_at = datetime.fromisoformat(json['approved_at'])
+    self.timestamp = datetime.fromtimestamp(int(json['unix_timestamp']) // 1000, tz=UTC)
 
     if percentage_changes := json.get('percentage_changes'):
       daily = percentage_changes.get('daily')
