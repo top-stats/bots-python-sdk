@@ -10,4 +10,5 @@ exclude ruff.toml
 exclude LICENSE
 exclude coverage*
 exclude junit.xml
+exclude uv.lock
 global-exclude __pycache__/*

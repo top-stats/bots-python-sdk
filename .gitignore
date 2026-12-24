@@ -7,4 +7,5 @@ dist/
 .coverage
 coverage*
 junit.xml
+uv.lock
 .venv/
